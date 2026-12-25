@@ -1,84 +1,92 @@
 # 🛠️ Maintenance Document-Based AI Assistant Using RAG
 
-An AI-powered maintenance assistant that retrieves relevant information from maintenance documents and generates answers using Retrieval-Augmented Generation (RAG).
+An AI-powered maintenance assistant that uses **Retrieval-Augmented Generation (RAG)** to answer maintenance-related questions using information retrieved from PDF and TXT documents.
 
-Users can upload PDF and TXT maintenance documents, ask questions, and receive document-grounded answers with source references.
+The application extracts document content, generates embeddings, stores them in ChromaDB, retrieves relevant information and generates context-based answers using a Groq-hosted Large Language Model.
+
+---
 
 ## 📌 Project Overview
 
-Maintenance information is often stored in large technical documents, making it difficult to find relevant information quickly.
+Maintenance engineers often need to search through multiple technical documents to find information about equipment problems, troubleshooting procedures and preventive maintenance.
 
-Traditional AI chatbots may generate answers using general knowledge, which can result in unsupported technical information.
+This project provides an AI-powered solution that makes maintenance information easier to access.
 
-This project solves that problem by implementing a Retrieval-Augmented Generation (RAG) pipeline.
+Instead of directly asking an AI model to answer questions using its general knowledge, this system first retrieves relevant information from the uploaded maintenance documents and then generates an answer based on the retrieved content.
 
-Instead of directly asking an LLM to answer a question, the system first retrieves relevant information from the uploaded maintenance documents and then generates an answer based on the retrieved content.
-
-If the required information is not available in the documents, the assistant responds:
-
-"I don't know based on the provided maintenance documents."
+If the required information is not available in the documents, the assistant provides a fallback response rather than generating unsupported information.
 
 ## 🎯 Objectives
 
-- Build a document-based AI assistant for maintenance-related queries.
-- Support PDF and TXT document uploads.
-- Extract and split documents into smaller text chunks.
-- Generate embeddings using a HuggingFace model.
-- Store embeddings in a ChromaDB vector database.
-- Retrieve relevant document chunks using similarity search.
-- Generate answers using a Groq-hosted LLM.
-- Display source documents and retrieved passages.
-- Avoid unsupported answers when information is unavailable.
-- Maintain question history and application logs.
+- Develop a document-based AI maintenance assistant.
+- Support PDF and TXT maintenance documents.
+- Implement document loading and text chunking.
+- Generate embeddings using HuggingFace.
+- Store embeddings in ChromaDB.
+- Retrieve relevant information using semantic similarity search.
+- Generate context-based answers using a Groq LLM.
+- Display relevant source documents and retrieved passages.
+- Reduce unsupported or irrelevant AI responses.
 
-## ✨ Features
+## ✨ Key Features
 
-- **Document Upload:** Upload multiple PDF and TXT files.
-- **Document Processing:** Extract and split document content into chunks.
-- **Embedding Generation:** Convert text into numerical vector representations.
-- **Vector Database:** Store and retrieve document embeddings using ChromaDB.
-- **Semantic Search:** Retrieve relevant passages based on question meaning.
-- **AI Answer Generation:** Generate context-based answers using Groq.
-- **Source References:** Display source filenames, PDF page numbers and retrieved text.
-- **Unsupported Question Handling:** Return a fallback response when relevant information is not found.
-- **Duplicate Detection:** Avoid indexing identical document content again.
-- **Document Management:** Review, delete and rebuild the document index.
-- **Question History:** Maintain a record of previous questions and answers.
-- **Dashboard:** Display indexed documents, stored chunks and question statistics.
+- **Document Upload:** Upload maintenance-related PDF and TXT documents.
+- **Document Processing:** Extract text and split documents into smaller chunks.
+- **Embedding Generation:** Convert text chunks into numerical vector representations.
+- **Vector Database:** Store document embeddings using ChromaDB.
+- **Semantic Search:** Find relevant document chunks based on question meaning.
+- **AI Answer Generation:** Generate answers using Groq LLM.
+- **Source References:** Display the documents and passages used to generate answers.
+- **Fallback Handling:** Handle questions when relevant information is unavailable.
+- **Document Management:** Manage and rebuild the document index.
+- **Question History:** Maintain question and answer records.
+- **Dashboard:** Display document and retrieval statistics.
+
+---
 
 ## 🏗️ System Architecture
 
+The project follows a Retrieval-Augmented Generation (RAG) architecture with two main workflows:
+
+1. Document ingestion and indexing.
+2. User query processing and answer generation.
+
+### RAG Architecture Diagram
+
 ```text
           MAINTENANCE DOCUMENTS
-             PDF / TXT Files
-                   |
-                   v
-           Document Loader
-                   |
-                   v
-             Text Chunking
-                   |
-                   v
+                 PDF / TXT
+                    |
+                    v
+             Document Loader
+                    |
+                    v
+               Text Chunking
+                    |
+                    v
           HuggingFace Embeddings
-                   |
-                   v
-              ChromaDB
-           Vector Database
-                   |
-                   |
-USER QUESTION     |
-      |            |
-      v            |
-Question Embedding |
-      |            |
-      v            |
-  Similarity Search
+                    |
+                    v
+                 ChromaDB
+              Vector Database
+                    |
+                    |
+                    | (Stored document chunks
+                    |  and embeddings)
+                    |
+USER QUESTION       |
+      |             |
+      v             |
+Question Embedding  |
+      |             |
+      v             |
+  Similarity Search |
+      |             |
+      v             |
+Retrieve Relevant Chunks
       |
       v
- Retrieve Relevant Chunks
-      |
-      v
- Similarity Threshold Check
+Similarity Threshold Check
       |
       v
    Relevant Context
@@ -87,21 +95,21 @@ Question Embedding |
      Groq LLM
       |
       v
-  Context-Based Answer
+  Final AI Answer
       |
       v
- Display Answer + Sources
+ Answer + Source Documents
 ```
 
-## 🔄 RAG Workflow
+### Workflow Explanation
 
 **1. Document Loading**
 
-The system loads maintenance documents using LangChain document loaders.
+The system accepts PDF and TXT files and extracts their text using document loaders.
 
 **2. Text Chunking**
 
-Large documents are divided into smaller chunks using RecursiveCharacterTextSplitter.
+Large documents are divided into smaller text chunks using RecursiveCharacterTextSplitter.
 
 Default configuration:
 - Chunk Size: 500
@@ -109,38 +117,54 @@ Default configuration:
 
 **3. Embedding Generation**
 
-The HuggingFace `sentence-transformers/all-MiniLM-L6-v2` model converts document chunks into vector embeddings.
+The HuggingFace `sentence-transformers/all-MiniLM-L6-v2` model converts document chunks into numerical vectors.
 
 **4. Vector Storage**
 
-ChromaDB stores the embeddings and associated document metadata.
+ChromaDB stores the generated embeddings along with their document content and metadata.
 
-**5. Information Retrieval**
+**5. Question Embedding**
 
-When a user asks a question, the system performs semantic similarity search and retrieves up to four relevant chunks by default.
+When a user submits a question, the same embedding model converts the question into a vector representation.
 
-**6. Answer Generation**
+**6. Similarity Search**
 
-The retrieved chunks are passed to the Groq LLM with instructions to answer only from the provided context.
+The question embedding is compared against stored document embeddings to find relevant information.
 
-**7. Source Display**
+**7. Retrieve Relevant Chunks**
 
-The application displays the generated answer along with the source documents and retrieved passages.
+The system retrieves up to four relevant document chunks by default.
+
+**8. Similarity Threshold Check**
+
+The retrieved results are checked against a configured similarity threshold. If relevant information is unavailable, the system returns a fallback response.
+
+**9. Answer Generation**
+
+The retrieved document context is passed to the Groq LLM with instructions to answer only using the provided information.
+
+**10. Final Answer**
+
+The application displays the generated answer along with source documents and relevant retrieved passages.
+
+---
 
 ## 🧰 Technology Stack
 
-| Technology | Usage |
+| Technology | Purpose |
 |---|---|
-| Python | Backend programming |
-| Streamlit | Frontend and dashboard |
-| LangChain | RAG pipeline integration |
-| HuggingFace | Text embeddings |
-| all-MiniLM-L6-v2 | Embedding model |
+| Python | Main programming language |
+| Streamlit | User interface and dashboard |
+| LangChain | Document processing and RAG integration |
+| HuggingFace | Embedding generation |
+| all-MiniLM-L6-v2 | Text embedding model |
 | ChromaDB | Vector database |
 | Groq API | LLM inference |
 | openai/gpt-oss-120b | Language model |
-| PyPDF | PDF document extraction |
+| PyPDF | PDF text extraction |
 | Pytest | Unit testing |
+
+---
 
 ## 📂 Project Structure
 
@@ -150,12 +174,12 @@ maintenance-rag-assistant/
 ├── main.py                 # Streamlit application
 ├── config.py               # Application configuration
 ├── document_loader.py      # PDF and TXT document loading
-├── chunking.py             # Document text splitting
-├── embeddings.py            # HuggingFace embeddings
+├── chunking.py             # Text chunking
+├── embeddings.py           # HuggingFace embeddings
 ├── vector_store.py         # ChromaDB operations
-├── retriever.py            # Semantic similarity retrieval
-├── llm_handler.py          # Groq LLM and answer generation
-├── logger.py               # Application and question logging
+├── retriever.py            # Semantic search and retrieval
+├── llm_handler.py          # Groq LLM integration
+├── logger.py               # Application logging
 │
 ├── documents/              # Sample maintenance documents
 │   ├── conveyor_maintenance.txt
@@ -164,17 +188,19 @@ maintenance-rag-assistant/
 │   ├── preventive_maintenance.txt
 │   └── sensor_troubleshooting.txt
 │
-├── vector_db/              # Persistent vector database
-├── logs/                   # Application and retrieval logs
+├── vector_db/              # Vector database storage
+├── logs/                   # Application logs
 ├── sample_outputs/         # Sample output data
 ├── tests/                  # Unit test cases
 │
 ├── .streamlit/             # Streamlit configuration
 ├── .env.example            # Environment variable template
 ├── .gitignore
-├── requirements.txt        # Python dependencies
+├── requirements.txt        # Project dependencies
 └── README.md
 ```
+
+---
 
 ## ⚙️ Installation and Setup
 
@@ -192,7 +218,7 @@ maintenance-rag-assistant/
 git clone https://github.com/poorneswar999/Maintenance-RAG-Assistant.git
 ```
 
-### Step 2: Navigate to the Project
+### Step 2: Navigate to the Project Folder
 
 ```bash
 cd Maintenance-RAG-Assistant
@@ -206,7 +232,7 @@ python -m venv .venv
 
 ### Step 4: Activate the Virtual Environment
 
-Windows PowerShell:
+For Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
@@ -218,7 +244,7 @@ Windows PowerShell:
 pip install -r requirements.txt
 ```
 
-### Step 6: Configure Groq API Key
+### Step 6: Configure Environment Variables
 
 Create a `.env` file in the project root directory.
 
@@ -232,7 +258,7 @@ Get your API key from:
 
 https://console.groq.com/keys
 
-**Important:** Never upload your `.env` file or expose your API key on GitHub.
+**Security Note:** Never upload your `.env` file or expose your API key on GitHub.
 
 ### Step 7: Run the Application
 
@@ -246,109 +272,130 @@ Open the application in your browser:
 http://localhost:8501
 ```
 
-The first run may take additional time because the HuggingFace embedding model needs to be downloaded.
+The first execution may take additional time because the HuggingFace embedding model needs to be downloaded.
+
+---
 
 ## 🖥️ How to Use the Application
 
-**1. Ask Assistant**
+### 1. Ask Assistant
 
-Enter a maintenance-related question and receive an answer based on indexed documents.
+Enter a maintenance-related question and receive an answer based on the indexed maintenance documents.
 
-**2. Documents**
+### 2. Documents
 
-- Upload PDF or TXT files.
-- Process documents.
-- Index the five sample maintenance documents.
-- Review extracted text and chunks.
-- Remove documents or rebuild the index.
+- Upload PDF or TXT documents.
+- Process uploaded documents.
+- Index sample maintenance documents.
+- View extracted document content.
+- Manage indexed documents.
+- Rebuild the document index when required.
 
-**3. Dashboard**
+### 3. Dashboard
 
-View:
-- Number of indexed documents.
-- Number of stored chunks.
-- Total questions asked.
-- Questions not answered from available documents.
+View information such as:
 
-**4. History**
+- Total indexed documents.
+- Total stored chunks.
+- Number of questions asked.
+- Unanswered questions.
 
-Review previously asked questions and their results.
+### 4. History
 
-**5. Retrieval Settings**
+Review previously submitted questions and generated answers.
 
-Adjust:
+### 5. Retrieval Settings
+
+Configure retrieval-related parameters such as:
+
 - Chunk size.
 - Chunk overlap.
-- Number of chunks retrieved.
-- Minimum similarity threshold.
+- Number of retrieved chunks.
+- Similarity threshold.
 
-Rebuild the index after changing chunk settings to apply them to existing documents.
+---
 
 ## 💡 Example Questions
 
-**Supported Questions**
+### Supported Questions
 
-- Why does a conveyor belt vibrate?
-- What should be checked if an industrial motor overheats?
-- What are the common causes of incorrect temperature sensor readings?
-- What is preventive maintenance?
-- What are general electrical safety precautions?
+1. Why does a conveyor belt vibrate?
+2. What are the common causes of motor overheating?
+3. What should be checked when a temperature sensor gives incorrect readings?
+4. What is preventive maintenance?
+5. What are the electrical safety precautions?
 
-**Unsupported Questions**
+### Unsupported Questions
 
-- Who invented the telephone?
-- What is today's weather?
-- What is the exact operating temperature of a specific motor model?
-- What is the manufacturer's recommended lubrication interval?
+1. Who invented the telephone?
+2. What is today's weather?
+3. What is the exact operating temperature of a particular motor model if it is not documented?
+4. What is the manufacturer's recommended lubrication interval if it is not documented?
 
-For unsupported questions, the assistant returns:
+For questions where relevant information cannot be retrieved, the assistant returns:
 
 ```text
 I don't know based on the provided maintenance documents.
 ```
 
+---
+
 ## 🧪 Testing
 
-Run the project tests using:
+The project includes automated tests using Pytest.
+
+Run the test suite:
 
 ```bash
 pytest -q
 ```
 
-The test suite checks document loading, chunking, retrieval, LLM handling and application functionality.
+The tests cover:
 
-Tests use an offline embedding stand-in and a fake LLM. They do not require a Groq API key or downloading the real embedding model.
+- Document loading.
+- Text chunking.
+- LLM handling.
+- Information retrieval.
+- Application functionality.
+
+The test suite uses test fixtures and mock components where appropriate, so external API calls are not required for every test.
+
+---
 
 ## 🔐 Security and Reliability
 
 - API keys are stored in environment variables.
-- Uploaded files are validated by file type and size.
-- Duplicate documents are detected.
-- Retrieved content is treated as reference data, not trusted instructions.
-- The LLM is instructed not to invent maintenance procedures or specifications.
+- Uploaded files are validated.
+- Duplicate document content is detected.
+- Retrieved document content is used as reference information.
+- The LLM is instructed to answer using retrieved context.
 - Unsupported questions receive a fallback response.
-- Application errors and retrieval interactions are logged.
+- Application errors and retrieval activities are logged.
+
+---
 
 ## ⚠️ Limitations
 
-- Scanned PDFs are not supported because OCR is not implemented.
-- Tables and diagrams in PDFs may not extract correctly.
-- Answer quality depends on document quality and retrieval relevance.
-- The similarity threshold is configurable and may require tuning.
-- Each question is independent; conversational memory is not implemented.
-- Retrieved text and user questions are sent to Groq for answer generation.
-- The application is designed for single-user local usage and is not a production maintenance system.
-- Sample maintenance documents are illustrative and should not be used as the sole basis for real maintenance decisions.
+- Scanned PDFs requiring OCR are not supported unless OCR functionality is added.
+- Complex PDF tables and diagrams may not be extracted correctly.
+- Answer quality depends on the uploaded documents and retrieval relevance.
+- Internet access is required for Groq API requests and initial embedding model downloads.
+- The application is intended as a demonstration project, not a production-critical industrial maintenance system.
+- Uploaded documents and generated vector data may require persistent storage configuration for cloud deployment.
+
+---
 
 ## 🚀 Future Enhancements
 
-- OCR support for scanned documents.
-- Hybrid keyword and vector search.
-- Advanced reranking of retrieved chunks.
+- OCR support for scanned PDF documents.
+- Hybrid search combining keyword and vector search.
+- Improved retrieval using reranking techniques.
 - Conversational memory.
-- User authentication and role management.
-- Improved answer evaluation.
-- Cloud deployment and persistent storage.
+- User authentication and access management.
+- Better answer evaluation and retrieval metrics.
+- Cloud deployment with persistent storage.
+
+---
 
 ## 👨‍💻 Author
 
@@ -356,7 +403,11 @@ Tests use an offline embedding stand-in and a fake LLM. They do not require a Gr
 
 GitHub: https://github.com/poorneswar999
 
-Project Repository: https://github.com/poorneswar999/Maintenance-RAG-Assistant
+Project Repository:
+
+https://github.com/poorneswar999/Maintenance-RAG-Assistant
+
+---
 
 ## 📄 License
 
