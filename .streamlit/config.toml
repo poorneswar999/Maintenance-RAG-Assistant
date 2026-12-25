@@ -1,0 +1,20 @@
+[server]
+maxUploadSize = 10
+[browser]
+gatherUsageStats = false
+[client]
+toolbarMode = "minimal"
+[theme]
+base = "light"
+primaryColor = "#1d5fa7"
+backgroundColor = "#f5f7fa"
+secondaryBackgroundColor = "#e9eef4"
+textColor = "#1b2733"
+borderColor = "#d5dde6"
+baseRadius = "6px"
+[theme.sidebar]
+backgroundColor = "#14263a"
+secondaryBackgroundColor = "#213851"
+textColor = "#e6edf5"
+borderColor = "#35506c"
+primaryColor = "#3b82d0"

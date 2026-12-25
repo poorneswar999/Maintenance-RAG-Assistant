@@ -1,0 +1,23 @@
+PREVENTIVE MAINTENANCE PLANNING GUIDE
+ILLUSTRATIVE SAMPLE FOR EDUCATION ONLY. Not a manufacturer-approved procedure. Follow your site rules and equipment manuals.
+
+1. Overview
+Preventive maintenance is planned work carried out before failure occurs, based on time, usage or condition. Its aims are to reduce breakdowns, extend equipment life and improve safety.
+
+2. Daily inspection (illustrative)
+Walk around equipment. Check for unusual noise, vibration, heat, smell, leaks, spillage and missing guards. Confirm indicators work and report anything abnormal.
+
+3. Weekly inspection (illustrative)
+Check fasteners, belts, visible wiring condition, filters, lubrication points and emergency stop devices. Review open defects.
+
+4. Equipment cleaning
+Clean equipment to prevent dust and material buildup that causes overheating or wear. Stop and isolate equipment before cleaning moving or electrical parts, and use site-approved methods.
+
+5. Maintenance records
+Record the date, equipment ID, task, findings, parts used, technician and follow-up action. Records show recurring faults and support planning.
+
+6. Inspection schedules
+Intervals should be based on manufacturer manuals, operating hours, environment and failure history. The schedules in this sample are examples only.
+
+7. Maintenance planning
+List assets, rank them by criticality, define tasks, assign responsibility, keep spare parts available, and review the plan using records.

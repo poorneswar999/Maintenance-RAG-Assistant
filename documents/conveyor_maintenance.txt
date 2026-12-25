@@ -1,0 +1,23 @@
+CONVEYOR BELT MAINTENANCE GUIDE
+ILLUSTRATIVE SAMPLE FOR EDUCATION ONLY. Not a manufacturer-approved procedure. Follow your site rules and equipment manuals.
+
+1. Overview
+Belt conveyors move material on a continuous belt supported by rollers and driven by a motor through a drive pulley. Regular care reduces unplanned stops, belt damage and spillage. Any work near moving parts must be done with the conveyor stopped and isolated.
+
+2. Belt tension
+A belt that is too loose can slip on the drive pulley, sag between rollers and wear unevenly. A belt that is too tight places extra load on bearings, pulleys and splices. Check for slipping marks, excessive sag and a hot drive pulley. Tension values must come from the equipment manual.
+
+3. Belt alignment
+A misaligned belt drifts to one side and may rub against the frame, fraying the belt edge. Common causes are uneven tension, a skewed roller or pulley, material buildup and off-centre loading. Check tracking both empty and loaded, and look for edge wear.
+
+4. Roller inspection
+Inspect rollers for seized bearings, flat spots, damaged shells and material buildup. A roller that does not turn freely wears the belt and creates noise. Record and replace damaged rollers.
+
+5. Abnormal vibration
+Common causes of conveyor belt vibration include worn or seized roller bearings, material buildup on rollers or pulleys, a damaged or uneven belt splice, misaligned pulleys, incorrect belt tension and loose mounting bolts or frame fasteners. When vibration appears, check rollers and pulleys for buildup, look at the splice, check alignment and tighten loose fasteners after isolation.
+
+6. Routine inspection (illustrative)
+Each shift: listen for unusual noise, look for spillage and belt drifting. Weekly: check rollers, pulleys, belt surface, splices, guards and emergency stop devices.
+
+7. Common problems
+Slipping: often low tension or a wet or contaminated drive pulley. Spillage: often off-centre loading or damaged skirting. Edge damage: often misalignment. Excess noise: often failed roller bearings or loose parts.

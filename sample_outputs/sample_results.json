@@ -1,0 +1,59 @@
+{
+  "note": "Hand-written examples of the expected behaviour. NOT captured from a live Groq run.",
+  "results": [
+    {
+      "question": "What are the common causes of conveyor belt vibration?",
+      "expected_answer_summary": "Worn or seized roller bearings, material buildup, a damaged splice, misaligned pulleys, incorrect tension and loose bolts.",
+      "expected_source": "conveyor_maintenance.txt",
+      "supported": true
+    },
+    {
+      "question": "What should be inspected when a motor overheats?",
+      "expected_answer_summary": "Ventilation openings and cooling fins, the cooling fan, bearings, the driven load and start frequency. A qualified electrician checks voltage and current.",
+      "expected_source": "motor_maintenance.txt",
+      "supported": true
+    },
+    {
+      "question": "What are the common causes of incorrect temperature sensor readings?",
+      "expected_answer_summary": "Poor thermal contact, wrong placement, deposits on the probe, loose or corroded terminals, damaged cable, electrical noise, wrong sensor type setting and calibration drift.",
+      "expected_source": "sensor_troubleshooting.txt",
+      "supported": true
+    },
+    {
+      "question": "What is preventive maintenance?",
+      "expected_answer_summary": "Planned work carried out before failure, based on time, usage or condition.",
+      "expected_source": "preventive_maintenance.txt",
+      "supported": true
+    },
+    {
+      "question": "What are the general electrical safety precautions?",
+      "expected_answer_summary": "Only authorised people work on equipment, treat circuits as live until proved dead, use suitable protective equipment, keep areas dry and never bypass guards.",
+      "expected_source": "electrical_safety.txt",
+      "supported": true
+    },
+    {
+      "question": "Who invented the telephone?",
+      "expected_answer_summary": "I don't know based on the provided maintenance documents.",
+      "expected_source": null,
+      "supported": false
+    },
+    {
+      "question": "What is today's weather?",
+      "expected_answer_summary": "I don't know based on the provided maintenance documents.",
+      "expected_source": null,
+      "supported": false
+    },
+    {
+      "question": "What is the exact operating temperature of motor model X?",
+      "expected_answer_summary": "I don't know based on the provided maintenance documents.",
+      "expected_source": null,
+      "supported": false
+    },
+    {
+      "question": "What is the manufacturer's recommended lubrication interval?",
+      "expected_answer_summary": "I don't know based on the provided maintenance documents.",
+      "expected_source": null,
+      "supported": false
+    }
+  ]
+}

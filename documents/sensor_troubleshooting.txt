@@ -1,0 +1,23 @@
+INDUSTRIAL SENSOR TROUBLESHOOTING GUIDE
+ILLUSTRATIVE SAMPLE FOR EDUCATION ONLY. Not a manufacturer-approved procedure. Follow your site rules and equipment manuals.
+
+1. Sensor basics
+Sensors convert a physical quantity such as temperature, position or pressure into a signal used by a controller. A faulty reading can come from the sensor, its wiring, its mounting or the controller input.
+
+2. Temperature sensor problems
+Common causes of incorrect temperature sensor readings include poor thermal contact, incorrect mounting position or insertion depth, dirt or deposits on the probe, loose or corroded terminals, damaged cable, electrical noise, a wrong sensor type selected in the controller and calibration drift.
+
+3. Incorrect readings in general
+A reading stuck at one value may indicate a failed sensor or input. A jumping reading often points to a loose connection or electrical noise. A steady offset often points to calibration drift or poor placement.
+
+4. Sensor cleaning
+Remove deposits gently with a method compatible with the sensor material. Do not scratch sensing faces. Confirm the reading after cleaning.
+
+5. Calibration
+Compare the sensor with a trusted reference instrument and record the difference. Calibration should follow the site procedure and manufacturer guidance. Repeated drift suggests replacement should be considered.
+
+6. Wiring inspection
+With equipment isolated as required, check terminals for looseness and corrosion, look for crushed or heat-damaged cable, confirm correct polarity and check that signal cables are routed away from power cables.
+
+7. Troubleshooting approach
+Confirm the symptom, compare with a second instrument, inspect mounting and cleanliness, inspect wiring, check controller configuration, then calibrate or replace. Record the result.

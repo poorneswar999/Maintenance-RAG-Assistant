@@ -1,0 +1,20 @@
+GENERAL ELECTRICAL MAINTENANCE SAFETY
+ILLUSTRATIVE SAMPLE FOR EDUCATION ONLY. Not a manufacturer-approved procedure. Follow your site rules and equipment manuals.
+
+1. General safety precautions
+Only authorised people may work on electrical equipment. Treat every circuit as live until a qualified person has proved it dead. Use suitable personal protective equipment and insulated tools, keep the area dry, never bypass guards or protective devices, and stop work if conditions are unsafe.
+
+2. Equipment isolation
+Before maintenance, equipment must be isolated from all energy sources following the site lockout and tagout procedure. Isolation and verification must be performed by qualified personnel. Stored energy must also be considered.
+
+3. Inspection practices
+Visual inspections look for damaged insulation, loose covers, signs of moisture, dust buildup and missing labels. Panels must not be opened by unqualified people.
+
+4. Electrical warning signs
+Report immediately: burning smell, smoke, sparking, discoloured or melted parts, buzzing sounds, repeated breaker trips, tingling on touch and unusually hot enclosures.
+
+5. Qualified personnel requirements
+Fault finding, repair and testing of electrical systems require trained and authorised personnel. Operators may report symptoms and keep clear.
+
+6. Emergencies
+Do not touch a person in contact with a live source. Raise the alarm, disconnect power only if it is safe to do so and call emergency services.

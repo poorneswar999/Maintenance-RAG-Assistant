@@ -1,0 +1,30 @@
+{
+  "supported": [
+    {
+      "question": "What are the common causes of conveyor belt vibration?",
+      "expected_source": "conveyor_maintenance.txt"
+    },
+    {
+      "question": "What should be inspected when a motor overheats?",
+      "expected_source": "motor_maintenance.txt"
+    },
+    {
+      "question": "What are the common causes of incorrect temperature sensor readings?",
+      "expected_source": "sensor_troubleshooting.txt"
+    },
+    {
+      "question": "What is preventive maintenance?",
+      "expected_source": "preventive_maintenance.txt"
+    },
+    {
+      "question": "What are the general electrical safety precautions?",
+      "expected_source": "electrical_safety.txt"
+    }
+  ],
+  "unsupported": [
+    "Who invented the telephone?",
+    "What is today's weather?",
+    "What is the exact operating temperature of motor model X?",
+    "What is the manufacturer's recommended lubrication interval?"
+  ]
+}

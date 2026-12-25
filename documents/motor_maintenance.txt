@@ -1,0 +1,24 @@
+INDUSTRIAL MOTOR MAINTENANCE GUIDE
+ILLUSTRATIVE SAMPLE FOR EDUCATION ONLY. Not a manufacturer-approved procedure. Follow your site rules and equipment manuals.
+
+1. Overview
+Electric motors drive pumps, fans and conveyors. Routine care focuses on temperature, noise, vibration, cleanliness and lubrication. Electrical work must be done only by qualified personnel.
+
+2. Motor overheating
+Possible causes of motor overheating include blocked ventilation openings, dust on the cooling fins, a damaged cooling fan, overload, bearing problems, high ambient temperature, supply voltage imbalance and frequent starting.
+When a motor overheats, inspect: ventilation openings and cooling fins, the cooling fan, the bearings for noise or heat, the driven load for jamming, and the recent start frequency. A qualified electrician should check supply voltage and current.
+
+3. Bearing problems
+Signs of bearing wear are grinding or rumbling noise, increased vibration and local heat near the bearing housing. Causes include too little or too much grease, contamination, misalignment and excessive belt tension.
+
+4. Ventilation
+Keep air inlets clear. Do not place covers or stored items against the motor. Remove dust with methods approved by the site.
+
+5. Lubrication
+Use only the grease type and quantity stated in the motor manual. Mixing greases or over-greasing can damage bearings. Lubrication intervals depend on the motor and must be taken from the manufacturer's documentation.
+
+6. Abnormal noise
+Grinding may indicate bearing damage. Rattling may indicate loose covers, fan guards or mounting bolts. A loud hum with failure to start may indicate an electrical or mechanical fault; stop the motor and report it.
+
+7. Routine inspection (illustrative)
+Daily: note unusual noise, smell, vibration or heat. Monthly: check mounting bolts, coupling condition, cleanliness and cooling airflow, and record findings.
